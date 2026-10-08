@@ -1,4 +1,9 @@
-import os, time, traceback, requests
+import os
+import time
+import traceback
+import requests
+
+from dotenv import load_dotenv
 from tkinter import *
 from tkinter import ttk, filedialog, messagebox
 
@@ -8,11 +13,27 @@ try:
 except Exception:
     PIL_AVAILABLE = False
 
-# ---------- CONFIG ----------
-VK_ACCESS_TOKEN = "vk1.a.zMfaCIxe_r3kx8qPzV48Eg4UPBqcrD9uslnvSnkxQ7H-BMu0Gg22YUCuHCgK1_LQIoQ_qpOra_PEyNuckGK4J4tWfwOkAZ0u5QZSs1aMoD1NAQh3RbquLdWykf3huLKsUEPrzXjwG7pFgMbOTXvk4Qg6u5P6fmhVDNStfk_ymOv046NSlw-JuDCLci8Mds64BO-uUiyY4MwlI9n1rOFVpg"
-VK_GROUP_ID     = 227094531
-TEMPLATE        = "{x}\n#bbwanime #fatanime #chubby #{x}"
-POST_GAP_HOURS  = 4
+load_dotenv()
+
+VK_ACCESS_TOKEN = os.getenv("VK_ACCESS_TOKEN")
+VK_GROUP_ID = os.getenv("VK_GROUP_ID")
+POST_GAP_HOURS = os.getenv("POST_GAP_HOURS")
+TEMPLATE = os.getenv("TEMPLATE")
+
+if not VK_ACCESS_TOKEN:
+    raise RuntimeError("VK_ACCESS_TOKEN is missing")
+
+if not VK_GROUP_ID:
+    raise RuntimeError("VK_GROUP_ID is missing")
+
+if not POST_GAP_HOURS:
+    raise RuntimeError("POST_GAP_HOURS is missing")
+
+if not TEMPLATE:
+    raise RuntimeError("TEMPLATE is missing")
+
+VK_GROUP_ID = int(VK_GROUP_ID)
+POST_GAP_HOURS = int(POST_GAP_HOURS)
 
 print("TOKEN:", VK_ACCESS_TOKEN[:20])
 print("GROUP:", VK_GROUP_ID)
